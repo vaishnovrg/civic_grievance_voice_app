@@ -1,0 +1,8 @@
+.env*
+.staff-key
+*.db
+__pycache__/
+.pytest_cache/
+.next/
+node_modules/
+*.tsbuildinfo

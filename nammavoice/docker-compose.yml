@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      NAMMAVOICE_DATA_DIR: /data
+    volumes:
+      - nammavoice-data:/data
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    network_mode: service:backend
+    depends_on:
+      - backend
+
+volumes:
+  nammavoice-data:
